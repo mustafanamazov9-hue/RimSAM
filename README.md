@@ -2,6 +2,19 @@
 
 Local vehicle wheel detection and metal rim segmentation using a frozen MobileSAM TinyViT encoder and two specially trained lightweight semantic decoders. This is a research release candidate, not an official MobileSAM project.
 
+## Why RimSAM exists
+
+Automotive image tools often need to distinguish the metal rim from the surrounding rubber, not just locate a wheel. A whole-wheel bounding box is insufficient for this: the rim boundary, visible tire sidewall, perspective, and nearby bodywork are different image regions. RimSAM provides inspectable local mask proposals as building blocks for developers researching this problem, without requiring a hosted inference API at runtime.
+
+### Practical uses
+
+- **Virtual wheel visualization research:** propose a rim edit region and review its boundary before passing a mask to a separately implemented image editor.
+- **Dataset annotation:** use candidate masks to accelerate manual labeling and correction of wheel/rim boundaries.
+- **Automotive computer vision:** study detection, segmentation and contour quality in difficult perspectives, darkness, reflections and partially obscured wheels.
+- **Local integration:** use the exported PNG masks and native coordinates in Python, OpenCV or other image processing pipelines; keep the source image on the user's own machine.
+
+These are intended uses for a research component, not claims of successful automated commercial deployments.
+
 ## What it returns
 
 - WheelSAM: prompt-free whole-wheel region proposals from a full vehicle photo, with auxiliary body/bumper predictions.
@@ -49,6 +62,19 @@ The generated schematic is original test input. This checks execution, coordinat
 ## Research and limitations
 
 See [model card](MODEL_CARD.md) for measured results and failure cases, [training guide](TRAINING.md) to train heads with your own authorized mask annotations. Pixel masks from a model cannot prove invisible rim or tire boundaries. Always review partial/occluded, strongly oblique, low-light, reflective and low-resolution photographs. The frozen research pipeline had **0/10 fully validated hard-angle cars** at the full strict geometry validation stage. The minimal public CLI exposes candidates, not that private application validator, and its own end-to-end accuracy is not established by that research metric.
+
+## Project development and contribution
+
+The first public version includes reproducible local inference, independently trained lightweight heads, checkpoint integrity checks, a training guide and automated smoke tests. The [model card](MODEL_CARD.md) reports held-out crop results and limitations, including failed hard-angle full-car validation.
+
+Next research priorities:
+
+- Improve the outer metal-rim boundary without consuming visible rubber; evaluate errors on independent, source-group-separated photos.
+- Improve tire and body separation in low light, reflective wheels, perspective and partial occlusions.
+- Add reproducible benchmark fixtures and regression tests for missing wheels, false positives and unsafe contour proposals.
+- Keep installation, checkpoint provenance and documentation reproducible, and review community bug reports and pull requests.
+
+For reproducible feedback, include the model/checkpoint version, Python/PyTorch versions, command line, and an authorized example or a minimal synthetic fixture. Do not upload customer photos, personal information, or images you lack permission to share. Useful contributions include independent evaluation, documentation fixes and tests that demonstrate known failures.
 
 ## License and attribution
 
