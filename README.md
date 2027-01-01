@@ -15,6 +15,12 @@ Automotive image tools often need to distinguish the metal rim from the surround
 
 These are intended uses for a research component, not claims of successful automated commercial deployments.
 
+### Relationship to our virtual wheel try-on project
+
+RimSAM grew out of the development of an automotive virtual wheel try-on SaaS. Its practical research objective is to identify where a metal rim ends and visible rubber begins, including on difficult vehicle photographs. The SaaS is a continuing source of engineering requirements and motivates further segmentation research, training and regression testing.
+
+We intend to maintain RimSAM as an independently usable, Apache-2.0 open-source recognition component. Developers can run it locally, inspect its mask proposals and train the included heads on their own authorized data. The separate commercial application, its image-generation and size-selection logic, integration code and customer data are not part of this repository. The public research preview has not yet been validated as a complete replacement for other production recognition methods.
+
 ## What it returns
 
 - WheelSAM: prompt-free whole-wheel region proposals from a full vehicle photo, with auxiliary body/bumper predictions.
@@ -66,6 +72,8 @@ See [model card](MODEL_CARD.md) for measured results and failure cases, [trainin
 ## Project development and contribution
 
 The first public version includes reproducible local inference, independently trained lightweight heads, checkpoint integrity checks, a training guide and automated smoke tests. The [model card](MODEL_CARD.md) reports held-out crop results and limitations, including failed hard-angle full-car validation.
+
+The primary maintainer plans ongoing fine-tuning, evaluation and public maintenance. Codex will support reproducible test and training workflows, investigation of segmentation failures, documentation, review of contributions and release checks. Model changes will be evaluated against independent held-out examples before considering them for promotion; unsuccessful experiments will not be represented as improvements. Public releases will retain model provenance, exact checkpoint versions, known limitations and instructions to reproduce inference.
 
 Next research priorities:
 
