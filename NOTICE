@@ -1,0 +1,11 @@
+RimSAM research prototype
+
+The standalone semantic wheel and rim heads and command-line interface are separate research code.
+MobileSAM (Chaoning Zhang et al.) is a dependency under Apache License 2.0:
+https://github.com/ChaoningZhang/MobileSAM
+It is installed separately using the upstream repository and checkpoint; no upstream code or checkpoint is bundled.
+
+Training data attribution and model limitations are documented in MODEL_CARD.md.
+PyTorch and torchvision (BSD-3-Clause), NumPy (BSD-3-Clause), Pillow (HPND),
+OpenCV (Apache-2.0) and timm (Apache-2.0) are separately installed dependencies.
+All third-party copyrights, terms and notices remain with their respective projects.

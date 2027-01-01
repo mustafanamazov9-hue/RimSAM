@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.key
+checkpoints/
+outputs/
+data/
+cache/
+*.pth
+*.pt
+*.npz
+*.jpg
+*.jpeg
+*.png
+# Explicitly include released numeric tensor checkpoints
+!weights/wheelsam.npz
+!weights/rimsam-semantic-v1.npz
+!weights/rimsam-semantic-v7.npz

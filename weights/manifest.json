@@ -1,0 +1,35 @@
+[
+  {
+    "file": "wheelsam.npz",
+    "role": "wheel",
+    "original_checkpoint_sha256": "ba4fcedac1f8571e4b3cf10d5d1d3ddda8a6f21532305556f940ae1b23fe0c39",
+    "sha256": "67cc2c6d352068ffc6cab9f9a5dade3fd91cf3ca0475d3846131331d809efd24",
+    "bytes": 273336,
+    "tensor_count": 17,
+    "parameter_values": 72627,
+    "conversion_exact_tensor_equality": true,
+    "threshold": 0.7
+  },
+  {
+    "file": "rimsam-semantic-v1.npz",
+    "role": "rim",
+    "original_checkpoint_sha256": "1ada4c2f6a5955cbe8292d507d43bcf50483746d489c6c470608a2a44d5ea889",
+    "sha256": "4b0a6e70c0a83a4c95a0c3393074a1884e20bc333f3c7e4747a398bf00301600",
+    "bytes": 469656,
+    "tensor_count": 23,
+    "parameter_values": 125282,
+    "conversion_exact_tensor_equality": true,
+    "threshold": null
+  },
+  {
+    "file": "rimsam-semantic-v7.npz",
+    "role": "rim",
+    "original_checkpoint_sha256": "8982aa82e74878cd2a759861bb028d2a5d26479c6cf0301b155fe83ed9f380ce",
+    "sha256": "df870a5dd896e079b25e90899c73620871cd2f10bc4bbdcfec0bd77579d5595d",
+    "bytes": 469638,
+    "tensor_count": 23,
+    "parameter_values": 125282,
+    "conversion_exact_tensor_equality": true,
+    "threshold": null
+  }
+]

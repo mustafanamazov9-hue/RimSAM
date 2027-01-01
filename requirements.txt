@@ -1,0 +1,7 @@
+# Tested with PyTorch 2.6.0 CPU and Python 3.12; install your platform's torch build first.
+torch>=2.6,<3
+torchvision>=0.21,<1
+numpy>=1.26,<3
+Pillow>=10,<14
+opencv-python-headless>=4.8,<5
+timm==0.6.13
